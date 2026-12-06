@@ -218,6 +218,6 @@ ctest --test-dir build --output-on-failure
 
 **[Data Structures Labs in C++](https://github.com/Waldo0926/data-structures-labs-cpp)**
 
-## License
+## 许可证
 
 MIT License，详见 [`LICENSE`](LICENSE)。

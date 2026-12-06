@@ -158,6 +158,26 @@ void testDuplicateIdsInFileAreRejected() {
     std::remove(path.c_str());
 }
 
+void testLoadSupportsWindowsCrlf() {
+    const std::string path = "bst_crlf_data.tmp";
+    {
+        std::ofstream out(path, std::ios::binary);
+        require(static_cast<bool>(out), "create CRLF test file");
+        out << "BST_TEACHERS_V1\r\n"
+            << "50 \"Alice Tan\" \"Female\" 46 \"Associate Professor\"\r\n"
+            << "\r\n"
+            << "30 \"Daniel Lim\" \"Male\" 38 \"Senior Lecturer\"\r\n";
+    }
+
+    BinarySearchTree loaded;
+    std::string error;
+    require(Storage::load(loaded, path, &error), "CRLF load failed: " + error);
+    require(loaded.size() == 2, "CRLF loaded record count");
+    requireIds(loaded.inorder(), {30, 50}, "CRLF loaded order");
+
+    std::remove(path.c_str());
+}
+
 } // namespace
 
 int main() {
@@ -172,6 +192,7 @@ int main() {
         testPersistencePreservesPreorder();
         testMalformedLoadDoesNotDestroyExistingTree();
         testDuplicateIdsInFileAreRejected();
+        testLoadSupportsWindowsCrlf();
     } catch (const std::exception& ex) {
         std::cerr << "TEST FAILURE: " << ex.what() << '\n';
         return 1;

@@ -47,10 +47,10 @@ then deletes that successor.
 The original coursework placed the data model, BST algorithms, persistence, and CLI in one
 source file. The modern version separates them into:
 
-- `Teacher.hpp` — record model;
-- `BinarySearchTree.*` — tree algorithms;
-- `Storage.*` — persistence;
-- `main.cpp` — command-line interface.
+- `Teacher.hpp`: record model;
+- `BinarySearchTree.*`: tree algorithms;
+- `Storage.*`: persistence;
+- `main.cpp`: command-line interface.
 
 ### 5. Portable persistence
 
