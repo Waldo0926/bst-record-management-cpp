@@ -13,6 +13,12 @@ void setError(std::string* error, const std::string& message) {
         *error = message;
     }
 }
+
+void stripCarriageReturn(std::string& line) {
+    if (!line.empty() && line.back() == '\r') {
+        line.pop_back();
+    }
+}
 } // namespace
 
 namespace Storage {
@@ -48,7 +54,12 @@ bool load(BinarySearchTree& tree, const std::string& path, std::string* error) {
     }
 
     std::string header;
-    if (!std::getline(in, header) || header != kHeader) {
+    if (!std::getline(in, header)) {
+        setError(error, "Unsupported or invalid file format: " + path);
+        return false;
+    }
+    stripCarriageReturn(header);
+    if (header != kHeader) {
         setError(error, "Unsupported or invalid file format: " + path);
         return false;
     }
@@ -59,6 +70,7 @@ bool load(BinarySearchTree& tree, const std::string& path, std::string* error) {
 
     while (std::getline(in, line)) {
         ++lineNumber;
+        stripCarriageReturn(line);
         if (line.empty()) {
             continue;
         }

@@ -15,9 +15,9 @@ node would violate the BST invariant.
 
 Deletion has three structural cases:
 
-1. **Leaf** — remove the node directly.
-2. **One child** — replace the owning pointer with the node's only child.
-3. **Two children** — copy the in-order successor (minimum node in the right subtree) into
+1. **Leaf**: remove the node directly.
+2. **One child**: replace the owning pointer with the node's only child.
+3. **Two children**: copy the in-order successor (minimum node in the right subtree) into
    the target node and recursively remove the successor.
 
 ## Persistence
